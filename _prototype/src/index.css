@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* THE THEME. Colors are "R G B" so Tailwind can add opacity (bg-accent/20).
+   Dark is the default; add class="light" on <html> for the light one.
+   Change --accent to give the app its own color. */
+:root {
+  --bg: 11 13 18;
+  --surface: 20 23 31;
+  --raised: 30 34 45;
+  --line: 44 49 62;
+  --text: 236 238 243;
+  --muted: 150 157 173;
+  --accent: 229 9 20;
+  --accent-fg: 255 255 255;
+  --good: 52 199 120;
+  --warn: 245 166 35;
+  --bad: 240 68 82;
+  color-scheme: dark;
+}
+.light {
+  --bg: 246 247 249;
+  --surface: 255 255 255;
+  --raised: 240 242 246;
+  --line: 222 226 233;
+  --text: 20 23 31;
+  --muted: 96 104 120;
+  color-scheme: light;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-text font-sans antialiased; font-feature-settings: "cv11", "ss01"; }
+  h1, h2, h3 { @apply tracking-tight text-balance; }
+  :focus-visible { @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-bg; }
+  ::selection { @apply bg-accent/30; }
+}
+
+@layer utilities {
+  /* A row that scrolls sideways with no scrollbar (card rows, chips). */
+  .scroll-row { @apply flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2; scrollbar-width: none; }
+  .scroll-row::-webkit-scrollbar { display: none; }
+  .scroll-row > * { @apply snap-start shrink-0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
